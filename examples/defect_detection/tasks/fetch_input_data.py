@@ -17,12 +17,18 @@ class FetchInputData(BaseTask):
         input_path = runtime_params.get("input_data_path", "examples/defect_detection/data/synthetic_steel_coils.csv")
 
         if not os.path.exists(input_path):
-            # Attempt relative to repository root if path not found
-            alt_path = os.path.join(os.getcwd(), input_path)
-            if os.path.exists(alt_path):
-                input_path = alt_path
+            candidates = [
+                os.path.join(os.getcwd(), input_path),
+                os.path.join(os.path.dirname(os.getcwd()), input_path),
+                os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", input_path)),
+                os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", os.path.basename(input_path))),
+            ]
+            for cand in candidates:
+                if os.path.exists(cand):
+                    input_path = cand
+                    break
             else:
-                raise FileNotFoundError(f"Input data file not found at: '{input_path}'")
+                raise FileNotFoundError(f"Input data file not found at: '{input_path}' (searched candidates: {candidates})")
 
         df = pd.read_csv(input_path)
         return {
