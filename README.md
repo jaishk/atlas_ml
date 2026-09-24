@@ -192,10 +192,11 @@ Comprehensive documentation is provided in the [`docs/`](docs/) directory:
 
 ---
 
-## 7. Interactive Tutorial
+## 7. Interactive Tutorials & Developer Guides
 
-Explore the interactive Jupyter notebook tutorial:
-* [`notebooks/01_atlasml_defect_detection.ipynb`](notebooks/01_atlasml_defect_detection.ipynb)
+Explore the dedicated Jupyter notebook tutorials:
+* [`notebooks/01_atlasml_sequential_pipeline.ipynb`](notebooks/01_atlasml_sequential_pipeline.ipynb) — **Strictly Sequential (Series) Pipeline**: Single-path linear execution, invariant verification (`dag.get_execution_waves()`), serial execution (`max_workers=1`), and developer guide.
+* [`notebooks/02_atlasml_parallel_pipeline.ipynb`](notebooks/02_atlasml_parallel_pipeline.ipynb) — **Dependency-Aware Parallel Pipeline**: Concurrency waves, multi-threaded execution (`max_workers=4`), fan-in provenance, diamond DAG authoring, and developer guide.
 
 ---
 
