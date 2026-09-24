@@ -30,7 +30,7 @@
     },
     "rule_generator": {
       "task": "examples.defect_detection.tasks.rule_generator.RuleGenerator",
-      "upstream": ["decision_tree_trainer", "train_test_split"]
+      "upstream": ["model_evaluator", "decision_tree_trainer", "train_test_split"]
     },
     "rule_evaluator": {
       "task": "examples.defect_detection.tasks.rule_evaluator.RuleEvaluator",
@@ -38,11 +38,11 @@
     },
     "shap_explainer": {
       "task": "examples.defect_detection.tasks.shap_explainer.SHAPExplainer",
-      "upstream": ["decision_tree_trainer", "train_test_split"]
+      "upstream": ["rule_evaluator", "decision_tree_trainer", "train_test_split"]
     },
     "defect_predictor": {
       "task": "examples.defect_detection.tasks.defect_predictor.DefectPredictor",
-      "upstream": ["decision_tree_trainer", "shap_explainer", "train_test_split"]
+      "upstream": ["shap_explainer", "decision_tree_trainer", "train_test_split"]
     }
   }
 }
