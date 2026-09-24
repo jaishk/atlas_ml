@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "fetch_input_data": {
+      "task": "examples.defect_detection.tasks.fetch_input_data.FetchInputData",
+      "upstream": []
+    },
+    "data_validation": {
+      "task": "examples.defect_detection.tasks.data_validation.DataValidation",
+      "upstream": ["fetch_input_data"]
+    },
+    "data_preparation": {
+      "task": "examples.defect_detection.tasks.data_preparation.DataPreparation",
+      "upstream": ["data_validation"]
+    },
+    "feature_selection": {
+      "task": "examples.defect_detection.tasks.feature_selection.FeatureSelection",
+      "upstream": ["data_preparation"]
+    },
+    "train_test_split": {
+      "task": "examples.defect_detection.tasks.train_test_split.TrainTestSplit",
+      "upstream": ["feature_selection"]
+    },
+    "decision_tree_trainer": {
+      "task": "examples.defect_detection.tasks.decision_tree_trainer.DecisionTreeTrainer",
+      "upstream": ["train_test_split"]
+    },
+    "model_evaluator": {
+      "task": "examples.defect_detection.tasks.model_evaluator.ModelEvaluator",
+      "upstream": ["decision_tree_trainer", "train_test_split"]
+    },
+    "rule_generator": {
+      "task": "examples.defect_detection.tasks.rule_generator.RuleGenerator",
+      "upstream": ["decision_tree_trainer", "train_test_split"]
+    },
+    "rule_evaluator": {
+      "task": "examples.defect_detection.tasks.rule_evaluator.RuleEvaluator",
+      "upstream": ["rule_generator", "train_test_split"]
+    },
+    "shap_explainer": {
+      "task": "examples.defect_detection.tasks.shap_explainer.SHAPExplainer",
+      "upstream": ["decision_tree_trainer", "train_test_split"]
+    },
+    "defect_predictor": {
+      "task": "examples.defect_detection.tasks.defect_predictor.DefectPredictor",
+      "upstream": ["decision_tree_trainer", "shap_explainer", "train_test_split"]
+    }
+  }
+}

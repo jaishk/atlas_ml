@@ -1,0 +1,37 @@
+{
+  "recipe_id": "Plant_B_Defect_Diagnosis",
+  "max_active_runs": 4,
+  "params": {
+    "runtime_config": {
+      "fetch_input_data": {
+        "input_data_path": "examples/defect_detection/data/synthetic_steel_coils.csv"
+      },
+      "data_validation": {
+        "required_columns": [
+          "coil_id", "furnace_temp", "rolling_speed", "carbon_content",
+          "strip_thickness", "cooling_rate", "tension", "surface_roughness", "defect_flag"
+        ]
+      },
+      "train_test_split": {
+        "test_size": 0.25,
+        "random_seed": 101
+      },
+      "decision_tree_trainer": {
+        "max_depth": 5,
+        "min_samples_split": 4,
+        "criterion": "entropy"
+      },
+      "model_evaluator": {
+        "min_accuracy": 0.75
+      }
+    },
+    "global_variables": {
+      "item_id": "coil_id",
+      "target": "defect_flag",
+      "plant_code": "PLANT-B-MON-VALLEY"
+    },
+    "Offline_Tables": {
+      "raw_coils_table": "lakehouse.steel_mon.finishing_mill_coils"
+    }
+  }
+}

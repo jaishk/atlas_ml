@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlasml"
+version = "0.1.0"
+description = "A generic, reusable, domain-agnostic framework for defining, visualizing, validating, and executing ML/data processing pipelines."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "AtlasML Team"}
+]
+dependencies = [
+    "typing_extensions>=4.0.0; python_version < '3.10'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+ml = [
+    "numpy>=1.20.0",
+    "pandas>=1.3.0",
+    "scikit-learn>=1.0.0",
+    "shap>=0.40.0",
+]
+docs = [
+    "reportlab>=3.6.0",
+]
+
+[project.scripts]
+atlasml = "atlasml.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["atlasml*", "examples*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
