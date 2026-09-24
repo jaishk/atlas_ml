@@ -27,10 +27,11 @@ class ConfigValidator:
                 f"'recipe_id' must be a string, got {type(data['recipe_id']).__name__}."
             )
 
-        if "max_active_runs" in data:
-            val = data["max_active_runs"]
-            if not isinstance(val, int) or val <= 0:
-                errors.append(f"'max_active_runs' must be a positive integer, got {val!r}.")
+        for field_name in ["max_workers", "max_active_runs"]:
+            if field_name in data:
+                val = data[field_name]
+                if not isinstance(val, int) or val <= 0:
+                    errors.append(f"'{field_name}' must be a positive integer, got {val!r}.")
 
         if "params" in data:
             params = data["params"]

@@ -33,8 +33,8 @@ def create_parser() -> argparse.ArgumentParser:
     run_parser.add_argument(
         "-w", "--workers",
         type=int,
-        default=4,
-        help="Maximum concurrent worker threads for parallel tasks (default: 4)."
+        default=None,
+        help="Maximum concurrent worker threads for parallel tasks (default: reads from config file, or 4)."
     )
 
     # Command: validate

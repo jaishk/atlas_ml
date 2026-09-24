@@ -98,12 +98,14 @@ class Pipeline:
             return DAGVisualizer.to_mermaid(self.dag)
         return DAGVisualizer.to_ascii(self.dag)
 
-    def run(self, max_workers: int = 4) -> PipelineRunResult:
+    def run(self, max_workers: Optional[int] = None) -> PipelineRunResult:
         """
         Execute the pipeline locally with dependency-aware parallel scheduling.
 
         Args:
-            max_workers: Concurrency limit for parallel tasks.
+            max_workers: Concurrency limit for parallel tasks. If None, reads
+                         from the configuration file ('max_workers' or 'max_active_runs'),
+                         falling back to 4 if unspecified.
 
         Returns:
             PipelineRunResult detailing execution metrics and task outputs.
@@ -111,6 +113,14 @@ class Pipeline:
         # Ensure DAG is built and flowchart displayed before execution
         active_dag = self.dag
 
-        executor = LocalExecutor(max_workers=max_workers)
+        # Determine effective workers:
+        # Priority: explicit argument > config.max_workers / config.max_active_runs > default 4
+        if max_workers is not None:
+            effective_workers = max_workers
+        else:
+            config_workers = getattr(self.config, "max_workers", None) or getattr(self.config, "max_active_runs", None)
+            effective_workers = config_workers if config_workers is not None and config_workers > 0 else 4
+
+        executor = LocalExecutor(max_workers=effective_workers)
         result = executor.run(dag=active_dag, config=self.config)
         return result

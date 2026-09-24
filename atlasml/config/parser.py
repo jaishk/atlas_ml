@@ -15,6 +15,7 @@ class Config(Mapping[str, Any]):
     """
     raw_data: Dict[str, Any] = field(default_factory=dict)
     recipe_id: str = "default_pipeline"
+    max_workers: int = 1
     max_active_runs: int = 1
     params: Dict[str, Any] = field(default_factory=dict)
 
@@ -70,12 +71,14 @@ class ConfigParser:
             Structured Config instance.
         """
         recipe_id = data.get("recipe_id", "default_pipeline")
-        max_active_runs = data.get("max_active_runs", 1)
+        raw_workers = data.get("max_workers", data.get("max_active_runs", 1))
+        workers = int(raw_workers) if isinstance(raw_workers, int) else 1
         params = data.get("params", {})
 
         return Config(
             raw_data=data,
             recipe_id=str(recipe_id),
-            max_active_runs=int(max_active_runs) if isinstance(max_active_runs, int) else 1,
+            max_workers=workers,
+            max_active_runs=workers,
             params=dict(params) if isinstance(params, dict) else {},
         )

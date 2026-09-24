@@ -1,6 +1,6 @@
 {
   "recipe_id": "Plant_A_Defect_Diagnosis",
-  "max_active_runs": 2,
+  "max_workers": 2,
   "params": {
     "runtime_config": {
       "fetch_input_data": {

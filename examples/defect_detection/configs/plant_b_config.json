@@ -1,6 +1,6 @@
 {
   "recipe_id": "Plant_B_Defect_Diagnosis",
-  "max_active_runs": 4,
+  "max_workers": 4,
   "params": {
     "runtime_config": {
       "fetch_input_data": {
