@@ -1,15 +1,124 @@
-# AtlasML core dependencies
-typing_extensions>=4.0.0; python_version < "3.10"
+# ==============================================================================
+# ATLASML COMPLETE ENVIRONMENT SPECIFICATION & REQUIREMENTS
+# ==============================================================================
+# Target Python Version: Python 3.11.x (64-bit recommended)
+# Framework: AtlasML v0.1.0
+#
+# ==============================================================================
+# RECOMMENDED SYSTEM HARDWARE CONFIGURATION
+# ==============================================================================
+#
+# 1. MINIMUM SYSTEM REQUIREMENTS (CPU Training & Evaluation):
+#    - Operating System : Windows 10/11 (64-bit), Ubuntu 20.04/22.04 LTS, or macOS 12+
+#    - Processor (CPU)  : Quad-Core (4 physical cores) Intel Core i5 / AMD Ryzen 5 or Apple Silicon (M1/M2/M3)
+#    - System RAM       : 16 GB RAM (TensorFlow, PyTorch, and TSFresh feature extraction require >= 16 GB)
+#    - Free Disk Space  : 15 GB available SSD storage (PyTorch + TensorFlow + datasets + cache)
+#    - Architecture     : x86_64 or ARM64
+#
+# 2. RECOMMENDED SYSTEM REQUIREMENTS (Deep Learning, Computer Vision & Large Tabular Workloads):
+#    - Processor (CPU)  : 8+ physical cores (Intel Core i7/i9 12th+ Gen, AMD Ryzen 7/9 5000+ Series)
+#    - System RAM       : 32 GB RAM or higher (avoids Out-Of-Memory during parallel cross-validation & feature mining)
+#    - Dedicated GPU    : NVIDIA GeForce RTX 3060 / 4060 or higher (8+ GB VRAM)
+#    - GPU Driver/Stack : NVIDIA Driver >= 535 + CUDA Toolkit 12.x + cuDNN (for GPU-accelerated PyTorch & TensorFlow)
+#    - Free Disk Space  : 30+ GB NVMe M.2 SSD storage
+#
+# ==============================================================================
+# INSTALLATION INSTRUCTIONS:
+#    1. Create and activate a clean Python 3.11 virtual environment:
+#          python -m venv .venv
+#          # Windows:
+#          .venv\Scripts\activate
+#          # Linux / macOS:
+#          source .venv/bin/activate
+#
+#    2. Upgrade pip and setuptools:
+#          python -m pip install --upgrade pip setuptools wheel
+#
+#    3. Install this requirements file:
+#          pip install -r requirements.txt
+#
+#    4. Install AtlasML in editable mode:
+#          pip install -e .
+# ==============================================================================
 
-# Data science / ML dependencies (for examples and tests)
-numpy>=1.20.0
-pandas>=1.3.0
-scikit-learn>=1.0.0
-shap>=0.40.0
+# ==========================================
+# 1. AtlasML Core & Runtime Dependencies
+# ==========================================
+typing_extensions>=4.11.0; python_version < "3.10"
 
-# Testing
-pytest>=7.0.0
-pytest-cov>=4.0.0
+# ==========================================
+# 2. AtlasML Testing & Verification Suite
+# ==========================================
+pytest==7.4.4
+pytest-cov==4.1.0
 
-# PDF Generation
-reportlab>=3.6.0
+# ==========================================
+# 3. AtlasML Documentation & PDF Engine
+# ==========================================
+reportlab==5.0.1
+
+# ==========================================
+# 4. Core Data Science & Numerical Compute
+# ==========================================
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.1
+statsmodels==0.14.4
+joblib==1.4.2
+threadpoolctl==3.5.0
+
+# ==========================================
+# 5. Data Visualization & Charts
+# ==========================================
+matplotlib==3.9.2
+seaborn==0.13.2
+plotly==5.24.1
+
+# ==========================================
+# 6. Gradient Boosting & Machine Learning
+# ==========================================
+xgboost==3.0.0
+
+# ==========================================
+# 7. Model Explainability & Interpretability
+# ==========================================
+shap==0.46.0
+lime==0.2.0.1
+PDPbox==0.3.0
+
+# ==========================================
+# 8. Time Series & Anomaly Detection
+# ==========================================
+stumpy==1.13.0
+tsfresh==0.20.2
+
+# ==========================================
+# 9. Deep Learning & Neural Frameworks
+# ==========================================
+tensorflow==2.18.0
+keras==3.8.0
+torch==2.6.0
+torchvision==0.21.0
+torchaudio==2.6.0
+tensorboard==2.18.0
+
+# ==========================================
+# 10. Computer Vision & Image Processing
+# ==========================================
+scikit-image==0.25.2
+Pillow==11.1.0
+imageio==2.37.0
+
+# ==========================================
+# 11. Tabular Data Files, Excel & Parquet
+# ==========================================
+openpyxl==3.1.5
+pyarrow==18.1.0
+
+# ==========================================
+# 12. Interactive Jupyter Notebook & Lab
+# ==========================================
+jupyterlab==4.3.5
+notebook==7.3.2
+ipykernel==6.29.5
